@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#062D3A">
+<meta name="description" content="La Mer — The Art of Renewal. An ocean-inspired luxury skincare landing page.">
+
+<title>LA MER — The Art of Renewal</title>
+
+<style>
+
+:root {
+  --ocean: #062D3A;
+  --deep: #02151E;
+  --gold: #C4AB80;
+  --ivory: #F6F1EB;
+  --light: #DCEAE5;
+  --ink: #102D3A;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ocean);
+  font-family: Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =================================
+   01 — THE ART OF RENEWAL
+================================= */
+
+.lm-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #062D3A;
+  color: #ffffff;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lm-background {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(
+      ellipse at 70% 20%,
+      #438C94 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #145C63 0%,
+      #062D3A 50%,
+      #02151E 100%
+    );
+}
+
+.lm-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(2,21,30,.3),
+    rgba(2,21,30,.12),
+    rgba(2,21,30,.55)
+  );
+  z-index: -2;
+}
+
+.lm-ocean-light {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse,
+    rgba(148,224,219,.18),
+    transparent 55%
+  );
+  animation: lmOcean 14s ease-in-out infinite alternate;
+}
+
+.lm-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 28px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.lm-logo {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  letter-spacing: 7px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.lm-menu {
+  display: flex;
+  gap: 30px;
+}
+
+.lm-menu a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: color .3s;
+}
+
+.lm-menu a:hover {
+  color: var(--gold);
+}
+
+.lm-content {
+  width: 100%;
+  max-width: 950px;
+  padding: 130px 24px 110px;
+  text-align: center;
+}
+
+.lm-eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin: 0 0 28px;
+  animation: lmReveal 1.4s both;
+}
+
+.lm-content h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(48px, 8vw, 112px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -2px;
+  color: #ffffff;
+  margin: 0;
+  animation: lmReveal 1.6s .2s both;
+}
+
+.lm-content h1 em {
+  font-weight: 400;
+  color: var(--light);
+}
+
+.lm-line {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin: 32px auto;
+  animation: lmReveal 1.6s .4s both;
+}
+
+.lm-description {
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 300;
+  letter-spacing: 1px;
+  line-height: 1.9;
+  color: var(--light);
+  margin: 0 0 38px;
+  animation: lmReveal 1.6s .6s both;
+}
+
+.lm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px 30px;
+  border: 1px solid var(--gold);
+  color: #ffffff;
+  background: transparent;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 3px;
+  transition: all .5s ease;
+  animation: lmReveal 1.6s .8s both;
+}
+
+.lm-button:hover {
+  background: var(--gold);
+  color: var(--ocean);
+}
+
+.lm-arrow {
+  font-size: 17px;
+  font-family: Arial, sans-serif;
+}
+
+.lm-scroll {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--light);
+  font-size: 9px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.lm-scroll-line {
+  width: 1px;
+  height: 35px;
+  background: var(--gold);
+  transform-origin: top;
+  animation: lmScroll 2s infinite;
+}
+
+.lm-index {
+  position: absolute;
+  bottom: 35px;
+  right: 5%;
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+@keyframes lmReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lmOcean {
+  from {
+    transform: translate(-10%, -5%) rotate(-12deg);
+  }
+
+  to {
+    transform: translate(12%, 10%) rotate(12deg);
+  }
+}
+
+@keyframes lmScroll {
+  0%, 100% {
+    transform: scaleY(.4);
+    opacity: .4;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* =================================
+   02 — THE POWER OF THE OCEAN
+================================= */
+
+.lm-story {
+  background: var(--ivory);
+  color: var(--ink);
+  padding: 0 4%;
+  overflow: hidden;
+}
+
+.lm-story-grid {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 60% 40%;
+  align-items: center;
+}
+
+.lm-story-image {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.lm-story-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: lmStoryAmbient 20s ease-in-out infinite alternate;
+}
+
+.lm-story-content {
+  padding: 65px 50px;
+  text-align: left;
+}
+
+.lm-story-caption {
+  color: #403831;
+  font-size: 10px;
+  letter-spacing: 2px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.lm-story-content h2 {
+  font-family: Arial, sans-serif;
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 1px;
+  color: var(--ink);
+  margin: 0 0 26px;
+}
+
+.lm-story-description {
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: .6px;
+  color: #403831;
+}
+
+.lm-story-description p {
+  margin: 0 0 30px;
+}
+
+.lm-story-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 30px;
+  background: var(--ink);
+  color: #ffffff;
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  transition: background .4s, color .4s;
+}
+
+.lm-story-button:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+@keyframes lmStoryAmbient {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.09);
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 749px) {
+
+  .lm-nav {
+    padding: 28px 20px;
+    justify-content: center;
+  }
+
+  .lm-logo {
+    font-size: 25px;
+    letter-spacing: 6px;
+  }
+
+  .lm-menu {
+    display: none;
+  }
+
+  .lm-content h1 {
+    font-size: clamp(44px, 12vw, 70px);
+    letter-spacing: -1px;
+  }
+
+  .lm-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .lm-description {
+    font-size: 14px;
+  }
+
+  .lm-button {
+    padding: 17px 24px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .lm-index {
+    display: none;
+  }
+
+  .lm-story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lm-story-content {
+    padding: 40px 25px 50px;
+    text-align: center;
+  }
+
+  .lm-story-content h2 {
+    font-size: 36px;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+
+  .lm-story-description {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .lm-story-button {
+    font-size: 13px;
+    padding: 16px 28px;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .lm-hero *,
+  .lm-story * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<!-- =================================
+     SECTION 01 — HERO
+================================== -->
+
+<section class="lm-hero" id="lamer-hero">
+
+  <div class="lm-background"></div>
+
+  <div class="lm-overlay"></div>
+
+  <div class="lm-ocean-light"></div>
+
+  <nav class="lm-nav" aria-label="LA MER navigation">
+
+    <a class="lm-logo" href="#lamer-hero">
+      LA MER
+    </a>
+
+    <div class="lm-menu">
+
+      <a href="#lm-story">OUR STORY</a>
+
+      <a href="#lm-science">THE SCIENCE</a>
+
+      <a href="#lm-ritual">THE RITUAL</a>
+
+    </div>
+
+  </nav>
+
+  <div class="lm-content">
+
+    <p class="lm-eyebrow">
+      The extraordinary power of the sea
+    </p>
+
+    <h1>
+      The Art of<br>
+      <em>Renewal.</em>
+    </h1>
+
+    <div class="lm-line"></div>
+
+    <p class="lm-description">
+      Born from the ocean.<br>
+      Inspired by the extraordinary.
+    </p>
+
+    <a href="#lm-story" class="lm-button">
+
+      DISCOVER THE MIRACLE
+
+      <span class="lm-arrow" aria-hidden="true">
+        &#8599;&#65038;
+      </span>
+
+    </a>
+
+  </div>
+
+  <div class="lm-scroll" aria-hidden="true">
+
+    SCROLL TO EXPLORE
+
+    <span class="lm-scroll-line"></span>
+
+  </div>
+
+  <div class="lm-index">01 / 09</div>
+
+</section>
+
+<!-- END OF SECTION 01 -->
+
+
+<!-- =================================
+     SECTION 02 — THE POWER OF THE OCEAN
+================================== -->
+
+<section class="lm-story" id="lm-story">
+
+  <div class="lm-story-grid">
+
+    <div class="lm-story-image">
+
+      <img
+        src="https://cdn.shopify.com/s/files/1/0836/2242/8742/files/IMG_8987.jpg?v=1796241023"
+        alt="Crème de La Mer inspired by the ocean"
+        loading="lazy"
+      >
+
+    </div>
+
+    <div class="lm-story-content">
+
+      <p class="lm-story-caption">
+        The Origin of Extraordinary
+      </p>
+
+      <h2>
+        The Power of the Ocean
+      </h2>
+
+      <div class="lm-story-description">
+
+        <p>
+          Inspired by the mysteries of the sea,
+          La Mer celebrates the extraordinary
+          connection between nature, science
+          and the art of skincare.
+        </p>
+
+        <p>
+          A journey into the depths of beauty,
+          where every ritual becomes a moment
+          of renewal.
+        </p>
+
+      </div>
+
+      <a href="#lm-science" class="lm-story-button">
+
+        EXPLORE THE SCIENCE
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- END OF SECTION 02 -->
+
+
+<!-- ADD SECTION 03 HERE -->
+
+
+</main>
+
+</body>
+</html>
