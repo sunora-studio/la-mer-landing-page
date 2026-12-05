@@ -1216,7 +1216,753 @@ html:has(#lm-science) {
 })();
 </script>
 
+<!-- SECTION 04 — FEATURED PRODUCT -->
 
+<style>
+#lm-product {
+  background: #F6F1EB;
+  color: #302A24;
+  padding: 70px 5%;
+  font-family: Arial, sans-serif;
+}
+
+#lm-product * {
+  box-sizing: border-box;
+}
+
+#lm-product .lmp-grid {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+#lm-product .lmp-media {
+  position: relative;
+  overflow: hidden;
+}
+
+#lm-product .lmp-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .8s ease;
+}
+
+#lm-product .lmp-media:hover img {
+  transform: scale(1.035);
+}
+
+#lm-product .lmp-zoom {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #F6F1EB;
+  color: #102D39;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+#lm-product .lmp-caption {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 15px;
+}
+
+#lm-product h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #302A24;
+  margin: 0 0 25px;
+}
+
+#lm-product .lmp-price {
+  font-size: 21px;
+  letter-spacing: 1.5px;
+  margin: 0 0 10px;
+}
+
+#lm-product .lmp-tax {
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: .8;
+}
+
+#lm-product .lmp-description {
+  font-size: 16px;
+  line-height: 1.95;
+  letter-spacing: .5px;
+  margin: 25px 0;
+}
+
+#lm-product .lmp-label {
+  display: block;
+  font-size: 14px;
+  margin: 22px 0 12px;
+}
+
+#lm-product .lmp-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#lm-product .lmp-size {
+  background: transparent;
+  border: 1px solid #829397;
+  border-radius: 40px;
+  padding: 12px 23px;
+  color: #102D39;
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#lm-product .lmp-size.active {
+  background: #102D39;
+  color: #FFFFFF;
+  border-color: #102D39;
+}
+
+#lm-product .lmp-quantity {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #829397;
+  height: 50px;
+}
+
+#lm-product .lmp-quantity button {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: none;
+  color: #102D39;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#lm-product .lmp-quantity output {
+  width: 45px;
+  text-align: center;
+  font-size: 16px;
+  color: #102D39;
+}
+
+#lm-product .lmp-add {
+  width: 100%;
+  margin-top: 28px;
+  padding: 19px;
+  border: 1px solid #102D39;
+  background: #102D39;
+  color: #FFFFFF;
+  font-size: 16px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .4s ease;
+}
+
+#lm-product .lmp-add:hover {
+  background: #C4AB80;
+  border-color: #C4AB80;
+  color: #102D39;
+}
+
+#lm-product .lmp-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 30px 0;
+  text-align: center;
+  color: #102D39;
+}
+
+#lm-product .lmp-benefit svg {
+  display: block;
+  width: 35px;
+  height: 35px;
+  margin: 0 auto 12px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#lm-product .lmp-benefit span {
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+
+#lm-product .lmp-details {
+  color: #27616A;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+#lm-product .lmp-details summary {
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+#lm-product .lmp-cart {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #C4AB80;
+  background: #EEE7DC;
+  color: #102D39;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#lm-product .lmp-cart[hidden] {
+  display: none;
+}
+
+#lm-product .lmp-cart-title {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+
+#lm-product .lmp-clear {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid;
+  padding: 5px 0;
+  color: #102D39;
+  cursor: pointer;
+}
+
+#lm-product .lmp-demo {
+  font-size: 11px;
+  opacity: .7;
+  margin-bottom: 0;
+}
+
+#lm-product .lmp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(3,21,29,.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+#lm-product .lmp-lightbox[hidden] {
+  display: none;
+}
+
+#lm-product .lmp-lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+#lm-product .lmp-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+@media (max-width: 749px) {
+  #lm-product {
+    padding: 40px 18px;
+  }
+
+  #lm-product .lmp-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  #lm-product .lmp-media {
+    margin: 0 12px;
+  }
+
+  #lm-product h2 {
+    font-size: 35px;
+  }
+
+  #lm-product .lmp-description {
+    font-size: 15px;
+  }
+
+  #lm-product .lmp-size {
+    padding: 11px 19px;
+    font-size: 14px;
+  }
+
+  #lm-product .lmp-benefit span {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lm-product * {
+    transition: none !important;
+  }
+}
+</style>
+
+<section id="lm-product">
+
+  <div class="lmp-grid">
+
+    <div class="lmp-media">
+
+      <img
+        src="https://cdn.shopify.com/s/files/1/0836/2242/8742/files/ABC9DF47-D4EF-4D30-B427-8C94AFAA0730.png?v=1796242111"
+        alt="Crème de la Mer Moisturizing Cream"
+        loading="lazy">
+
+      <button
+        type="button"
+        class="lmp-zoom"
+        aria-label="Enlarge product image">
+        +
+      </button>
+
+    </div>
+
+    <div class="lmp-content">
+
+      <p class="lmp-caption">
+        THE ICONIC MOISTURIZING CREAM
+      </p>
+
+      <h2>
+        Crème de la Mer —
+        Moisturizing Cream
+      </h2>
+
+      <p class="lmp-price"
+         aria-live="polite">
+        75,000.00 AMD
+      </p>
+
+      <p class="lmp-tax">
+        Taxes included.
+      </p>
+
+      <p class="lmp-description">
+        Inspired by the extraordinary
+        power of the ocean, Crème de la
+        Mer transforms daily skincare
+        into a luxurious ritual of
+        nourishment, comfort and
+        timeless beauty.
+      </p>
+
+      <span class="lmp-label">Size</span>
+
+      <div class="lmp-sizes">
+
+        <button type="button"
+          class="lmp-size active"
+          data-size="30"
+          data-price="75000"
+          aria-pressed="true">
+          30 ml
+        </button>
+
+        <button type="button"
+          class="lmp-size"
+          data-size="60"
+          data-price="145000"
+          aria-pressed="false">
+          60 ml
+        </button>
+
+        <button type="button"
+          class="lmp-size"
+          data-size="100"
+          data-price="220000"
+          aria-pressed="false">
+          100 ml
+        </button>
+
+      </div>
+
+      <span class="lmp-label">
+        Quantity
+      </span>
+
+      <div class="lmp-quantity">
+
+        <button type="button"
+          class="lmp-minus"
+          aria-label="Decrease quantity">
+          −
+        </button>
+
+        <output class="lmp-count"
+          aria-live="polite">1</output>
+
+        <button type="button"
+          class="lmp-plus"
+          aria-label="Increase quantity">
+          +
+        </button>
+
+      </div>
+
+      <button type="button"
+        class="lmp-add">
+        Add to cart
+      </button>
+
+      <div class="lmp-cart"
+        aria-live="polite" hidden>
+
+        <p class="lmp-cart-title">
+          Your Shopping Bag
+        </p>
+
+        <div class="lmp-cart-items"></div>
+
+        <p class="lmp-cart-total"></p>
+
+        <button type="button"
+          class="lmp-clear">
+          Clear bag
+        </button>
+
+        <p class="lmp-demo">
+          Portfolio demonstration —
+          no payment required.
+        </p>
+
+      </div>
+
+      <div class="lmp-benefits">
+
+        <div class="lmp-benefit">
+          <svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M3 21L21 3"/>
+            <path d="M21 3C9 2 3 7 3 15
+              C3 21 12 23 17 16
+              C20 12 21 7 21 3Z"/>
+            <path d="M8 16V7M8 16H17"/>
+          </svg>
+          <span>Ocean Inspired</span>
+        </div>
+
+        <div class="lmp-benefit">
+          <svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M9 3H15V7H9Z"/>
+            <path d="M9 7L6 12V22H18
+              V12L15 7"/>
+            <path d="M6 13L12 11L18 13"/>
+          </svg>
+          <span>Rich Moisture</span>
+        </div>
+
+        <div class="lmp-benefit">
+          <svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M12 2L15 9L23 9
+              L17 14L19 22L12 17
+              L5 22L7 14L1 9L9 9Z"/>
+          </svg>
+          <span>Luxury Ritual</span>
+        </div>
+
+      </div>
+
+      <details class="lmp-details">
+
+        <summary>
+          View full details →
+        </summary>
+
+        <p>
+          Crème de la Mer —
+          Moisturizing Cream.
+          An ocean-inspired skincare
+          experience celebrating
+          nourishment, comfort
+          and daily renewal.
+        </p>
+
+        <p>
+          Available sizes:
+          30 ml, 60 ml and 100 ml.
+        </p>
+
+      </details>
+
+    </div>
+
+  </div>
+
+  <div class="lmp-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Product image"
+    hidden>
+
+    <button type="button"
+      class="lmp-close"
+      aria-label="Close image">
+      ×
+    </button>
+
+    <img
+      src="https://cdn.shopify.com/s/files/1/0836/2242/8742/files/ABC9DF47-D4EF-4D30-B427-8C94AFAA0730.png?v=1796242111"
+      alt="Crème de la Mer enlarged">
+
+  </div>
+
+</section>
+
+<script>
+(function () {
+
+  const root =
+    document.getElementById('lm-product');
+
+  if (!root || root.dataset.ready) return;
+
+  root.dataset.ready = 'true';
+
+  let size = '30';
+  let price = 75000;
+  let quantity = 1;
+
+  const cart = {};
+
+  const money = value =>
+    Number(value).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + ' AMD';
+
+  const sizes =
+    root.querySelectorAll('.lmp-size');
+
+  const priceText =
+    root.querySelector('.lmp-price');
+
+  const count =
+    root.querySelector('.lmp-count');
+
+  const minus =
+    root.querySelector('.lmp-minus');
+
+  const plus =
+    root.querySelector('.lmp-plus');
+
+  const add =
+    root.querySelector('.lmp-add');
+
+  const cartBox =
+    root.querySelector('.lmp-cart');
+
+  sizes.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+      sizes.forEach(item => {
+        item.classList.remove('active');
+        item.setAttribute(
+          'aria-pressed', 'false'
+        );
+      });
+
+      button.classList.add('active');
+
+      button.setAttribute(
+        'aria-pressed', 'true'
+      );
+
+      size = button.dataset.size;
+
+      price = Number(button.dataset.price);
+
+      priceText.textContent = money(price);
+
+    });
+
+  });
+
+  minus.addEventListener('click', () => {
+
+    quantity = Math.max(1, quantity - 1);
+
+    count.textContent = quantity;
+
+  });
+
+  plus.addEventListener('click', () => {
+
+    quantity = Math.min(99, quantity + 1);
+
+    count.textContent = quantity;
+
+  });
+
+  function renderCart() {
+
+    const items =
+      root.querySelector('.lmp-cart-items');
+
+    items.textContent = '';
+
+    let total = 0;
+    let itemCount = 0;
+
+    Object.values(cart).forEach(item => {
+
+      const line =
+        document.createElement('div');
+
+      line.textContent =
+        'Crème de la Mer · ' +
+        item.size + ' ml × ' +
+        item.quantity + ' — ' +
+        money(item.price * item.quantity);
+
+      items.appendChild(line);
+
+      total += item.price * item.quantity;
+
+      itemCount += item.quantity;
+
+    });
+
+    root.querySelector(
+      '.lmp-cart-total'
+    ).textContent =
+      'Subtotal: ' + money(total);
+
+    cartBox.hidden = itemCount === 0;
+
+    add.textContent = itemCount
+      ? 'Add to cart (' + itemCount + ')'
+      : 'Add to cart';
+
+  }
+
+  add.addEventListener('click', () => {
+
+    if (!cart[size]) {
+
+      cart[size] = {
+        size: size,
+        price: price,
+        quantity: 0
+      };
+
+    }
+
+    cart[size].quantity += quantity;
+
+    renderCart();
+
+  });
+
+  root.querySelector('.lmp-clear')
+    .addEventListener('click', () => {
+
+      Object.keys(cart).forEach(key => {
+        delete cart[key];
+      });
+
+      renderCart();
+
+    });
+
+  const lightbox =
+    root.querySelector('.lmp-lightbox');
+
+  const zoom =
+    root.querySelector('.lmp-zoom');
+
+  const close =
+    root.querySelector('.lmp-close');
+
+  let previousOverflow = '';
+
+  function closeImage() {
+
+    lightbox.hidden = true;
+
+    document.body.style.overflow =
+      previousOverflow;
+
+    zoom.focus();
+
+  }
+
+  zoom.addEventListener('click', () => {
+
+    previousOverflow =
+      document.body.style.overflow;
+
+    lightbox.hidden = false;
+
+    document.body.style.overflow =
+      'hidden';
+
+    close.focus();
+
+  });
+
+  close.addEventListener(
+    'click', closeImage
+  );
+
+  lightbox.addEventListener('click', e => {
+
+    if (e.target === lightbox) {
+      closeImage();
+    }
+
+  });
+
+  document.addEventListener('keydown', e => {
+
+    if (e.key === 'Escape' &&
+        !lightbox.hidden) {
+
+      closeImage();
+
+    }
+
+    if (e.key === 'Tab' &&
+        !lightbox.hidden) {
+
+      e.preventDefault();
+      close.focus();
+
+    }
+
+  });
+
+})();
+</script>
+
+<!-- END OF SECTION 04 -->
+
+<!-- ADD SECTION 05 HERE -->
 </main>
 
 </body>
