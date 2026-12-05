@@ -1962,7 +1962,460 @@ html:has(#lm-science) {
 
 <!-- END OF SECTION 04 -->
 
-<!-- ADD SECTION 05 HERE -->
+<style>
+.lm-ritual {
+  --ivory: #F4F1E9;
+  --ocean: #123C40;
+  --gold: #A68A64;
+  background: var(--ivory);
+  color: var(--ocean);
+  padding: 90px 5%;
+  overflow: hidden;
+}
+
+.lm-ritual * {
+  box-sizing: border-box;
+}
+
+.lm-ritual-inner {
+  max-width: 1300px;
+  margin: auto;
+}
+
+.lm-ritual-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.lm-ritual-caption {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #947A53;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.lm-ritual h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.15;
+  color: var(--ocean);
+  margin: 0 0 20px;
+}
+
+.lm-ritual-subtitle {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  color: #536967;
+}
+
+.lm-ritual-line {
+  width: 45px;
+  height: 1px;
+  background: var(--gold);
+  margin: 26px auto;
+}
+
+.lm-ritual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.lm-ritual-card {
+  text-align: center;
+  min-width: 0;
+}
+
+.lm-ritual-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: #DDE6E6;
+}
+
+.lm-ritual-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.2s ease;
+}
+
+.lm-ritual-card:hover img {
+  transform: scale(1.07);
+}
+
+.lm-ritual-number {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #CBB58E;
+  background: rgba(244,241,233,0.9);
+  color: var(--ocean);
+  font-family: Georgia, serif;
+  font-size: 18px;
+  border-radius: 50%;
+}
+
+.lm-ritual-card h3 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--ocean);
+  margin: 25px 0 12px;
+}
+
+.lm-ritual-card p {
+  max-width: 290px;
+  margin: auto;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #536967;
+}
+
+.lm-ritual-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #C7B38F,
+    transparent
+  );
+  margin: 75px 0;
+}
+
+.lm-ritual-film {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+
+.lm-ritual-video {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: var(--ocean);
+  box-shadow: 0 20px 50px rgba(18,60,64,.12);
+}
+
+.lm-ritual-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.lm-ritual-video video::-webkit-media-controls {
+  display: none !important;
+}
+
+.lm-ritual-film-text {
+  text-align: left;
+  padding: 25px 0;
+}
+
+.lm-ritual-film-text h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--ocean);
+  margin: 0 0 25px;
+}
+
+.lm-ritual-film-text h3 em {
+  color: #947A53;
+  font-weight: 400;
+}
+
+.lm-ritual-film-text p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #536967;
+  max-width: 440px;
+}
+
+.lm-ritual-film-text .lm-ritual-line {
+  margin: 30px 0;
+}
+
+.lm-ritual-signature {
+  margin-top: 30px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  letter-spacing: 6px;
+  color: var(--ocean);
+}
+
+.lm-ritual-swipe {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+
+  .lm-ritual {
+    padding: 55px 20px;
+  }
+
+  .lm-ritual-header {
+    margin-bottom: 35px;
+  }
+
+  .lm-ritual-caption {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .lm-ritual-subtitle {
+    font-size: 15px;
+  }
+
+  .lm-ritual-grid {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 15px;
+  }
+
+  .lm-ritual-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lm-ritual-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+
+  .lm-ritual-card h3 {
+    font-size: 26px;
+  }
+
+  .lm-ritual-swipe {
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #947A53;
+    margin-top: 15px;
+  }
+
+  .lm-ritual-divider {
+    margin: 45px 0;
+  }
+
+  .lm-ritual-film {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .lm-ritual-video {
+    aspect-ratio: 9/16;
+  }
+
+  .lm-ritual-film-text {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .lm-ritual-film-text .lm-ritual-line {
+    margin: 25px auto;
+  }
+
+  .lm-ritual-film-text p {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-ritual-image img {
+    transition: none;
+  }
+
+  .lm-ritual-card:hover img {
+    transform: none;
+  }
+}
+</style>
+
+<section class="lm-ritual" id="lm-application">
+
+  <div class="lm-ritual-inner">
+
+    <div class="lm-ritual-header">
+
+      <div class="lm-ritual-caption">
+        THE DAILY RITUAL
+      </div>
+
+      <h2>The Art of Application</h2>
+
+      <div class="lm-ritual-line"></div>
+
+      <div class="lm-ritual-subtitle">
+        Three gestures. One extraordinary ritual.
+      </div>
+
+    </div>
+
+    <div class="lm-ritual-grid">
+
+      <!-- STEP 01 -->
+
+      <article class="lm-ritual-card">
+
+        <div class="lm-ritual-image">
+
+          <img
+            src="https://cdn.shopify.com/s/files/1/0836/2242/8742/files/IMG_9032.jpg?v=1796276255"
+            alt="Crème de la Mer rich cream texture"
+            loading="lazy">
+
+          <span class="lm-ritual-number">01</span>
+
+        </div>
+
+        <h3>Discover</h3>
+
+        <p>
+          Take a small amount of the rich,
+          luxurious cream using the spatula.
+          Discover its extraordinary texture.
+        </p>
+
+      </article>
+
+      <!-- STEP 02 -->
+
+      <article class="lm-ritual-card">
+
+        <div class="lm-ritual-image">
+
+          <img
+            src="https://cdn.shopify.com/s/files/1/0836/2242/8742/files/IMG_9033.jpg?v=1796276255"
+            alt="Warming La Mer cream between fingertips"
+            loading="lazy">
+
+          <span class="lm-ritual-number">02</span>
+
+        </div>
+
+        <h3>Warm &amp; Activate</h3>
+
+        <p>
+          Gently warm the cream between
+          your fingertips until it becomes
+          translucent.
+        </p>
+
+      </article>
+
+      <!-- STEP 03 -->
+
+      <article class="lm-ritual-card">
+
+        <div class="lm-ritual-image">
+
+          <img
+            src="https://cdn.shopify.com/s/files/1/0836/2242/8742/files/IMG_9034.jpg?v=1796276255"
+            alt="Gently pressing moisturizer onto the skin"
+            loading="lazy">
+
+          <span class="lm-ritual-number">03</span>
+
+        </div>
+
+        <h3>Press &amp; Renew</h3>
+
+        <p>
+          Gently press onto the face and neck.
+          Make this moment of care part of
+          your morning and evening ritual.
+        </p>
+
+      </article>
+
+    </div>
+
+    <div class="lm-ritual-swipe">
+      SWIPE TO EXPLORE &#8594;
+    </div>
+
+    <div class="lm-ritual-divider"></div>
+
+    <!-- CINEMATIC VIDEO -->
+
+    <div class="lm-ritual-film">
+
+      <div class="lm-ritual-video">
+
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          disablepictureinpicture
+          disableremoteplayback>
+
+          <source
+            src="https://cdn.shopify.com/videos/c/o/v/620f1b9fc6a443268f5b624b45028373.mp4"
+            type="video/mp4">
+
+        </video>
+
+      </div>
+
+      <div class="lm-ritual-film-text">
+
+        <div class="lm-ritual-caption">
+          A MOMENT FOR YOURSELF
+        </div>
+
+        <h3>
+          More Than Skincare.<br>
+          <em>A Ritual of Renewal.</em>
+        </h3>
+
+        <div class="lm-ritual-line"></div>
+
+        <p>
+          Beauty begins with a moment of care.
+          A gentle touch, a luxurious texture,
+          and a daily ritual inspired by the
+          extraordinary power of the sea.
+        </p>
+
+        <p>
+          Transform your everyday skincare
+          into a moment of connection,
+          comfort and timeless elegance.
+        </p>
+
+        <div class="lm-ritual-signature">
+          LA MER
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 </main>
 
 </body>
