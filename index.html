@@ -4703,6 +4703,432 @@ html:has(#lm-science) {
   }
 }
 </style>
+  <style>
+#lm-final-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 680px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #052D29;
+  color: #F8F1E5;
+  text-align: center;
+}
+
+#lm-final-cta * {
+  box-sizing: border-box;
+}
+
+#lm-final-cta .lm-final-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  pointer-events: none;
+}
+
+#lm-final-cta video::-webkit-media-controls,
+#lm-final-cta video::-webkit-media-controls-panel,
+#lm-final-cta video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+#lm-final-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(3,25,28,.02) 0%,
+    rgba(3,35,31,.05) 25%,
+    rgba(3,35,31,.35) 50%,
+    rgba(3,35,31,.78) 78%,
+    #052D29 100%
+  );
+}
+
+#lm-final-cta .lm-final-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 900px;
+  padding: 70px 24px 50px;
+}
+
+#lm-final-cta .lm-final-caption {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #DCC49A;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+
+#lm-final-cta h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.13;
+  letter-spacing: -1px;
+  color: #F8F1E5;
+  margin: 0;
+  text-shadow: 0 3px 20px rgba(0,0,0,.2);
+}
+
+#lm-final-cta .lm-final-line {
+  width: 45px;
+  height: 1px;
+  background: #DCC49A;
+  margin: 24px auto;
+}
+
+#lm-final-cta .lm-final-description {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.5;
+  color: #E9E1D3;
+  max-width: 520px;
+  margin: 0 auto 30px;
+}
+
+#lm-final-cta .lm-final-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  overflow: hidden;
+  border: 1px solid #DCC49A;
+  background: linear-gradient(
+    110deg,
+    #B69A68,
+    #EBD9B5,
+    #C5AB7E
+  );
+  padding: 20px 44px;
+  color: #052D29 !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow .4s ease,
+              transform .4s ease;
+}
+
+#lm-final-cta .lm-final-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(220,196,154,.3);
+}
+
+#lm-final-cta .lm-final-button svg {
+  width: 23px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+#lm-final-cta .lm-final-signature {
+  color: #DCC49A;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-top: 24px;
+}
+
+#lm-final-cta .lm-final-stop {
+  display: block;
+  margin: 12px auto 0;
+  padding: 5px;
+  background: transparent;
+  border: 0;
+  color: #DCC49A;
+  font-size: 10px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#lm-final-cta .lm-final-stop[hidden] {
+  display: none !important;
+}
+
+@media screen and (max-width: 749px) {
+
+  #lm-final-cta {
+    min-height: 550px;
+  }
+
+  #lm-final-cta .lm-final-video {
+    object-position: center top;
+  }
+
+  #lm-final-cta .lm-final-content {
+    padding: 35px 20px 32px;
+  }
+
+  #lm-final-cta .lm-final-caption {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    margin-bottom: 18px;
+  }
+
+  #lm-final-cta h2 {
+    font-size: clamp(29px, 8.5vw, 39px);
+    line-height: 1.14;
+  }
+
+  #lm-final-cta .lm-final-line {
+    margin: 18px auto;
+  }
+
+  #lm-final-cta .lm-final-description {
+    font-size: 17px;
+    margin-bottom: 25px;
+  }
+
+  #lm-final-cta .lm-final-button {
+    width: 100%;
+    max-width: 310px;
+    padding: 18px 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  #lm-final-cta .lm-final-signature {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lm-final-cta * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<section id="lm-final-cta" class="lm-final">
+
+  <video
+    class="lm-final-video"
+    src="https://cdn.shopify.com/videos/c/o/v/da322e79fda34c48ae3a6dd3c30a8447.mov"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    disablepictureinpicture
+    disableremoteplayback
+    aria-hidden="true">
+  </video>
+
+  <div class="lm-final-content">
+
+    <div class="lm-final-caption">
+      LA MER · THE ART OF RENEWAL
+    </div>
+
+    <h2>
+      Your Skin Deserves<br>
+      the Extraordinary.
+    </h2>
+
+    <div class="lm-final-line"></div>
+
+    <p class="lm-final-description">
+      Discover the luxury of a ritual
+      made for you.
+    </p>
+
+    <a class="lm-final-button" href="#MainContent">
+
+      Begin Your Ritual
+
+      <svg
+        viewBox="0 0 24 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.2"
+        aria-hidden="true">
+        <path d="M1 8H22M15 1L22 8L15 15"/>
+      </svg>
+
+    </a>
+
+    <div class="lm-final-signature">
+      CRÈME DE LA MER
+    </div>
+
+    <button type="button"
+      class="lm-final-stop" hidden>
+      Pause background motion
+    </button>
+
+  </div>
+
+</section>
+
+<script>
+(function() {
+
+  function initFinalVideo() {
+
+    const root = document.getElementById('lm-final-cta');
+
+    if (!root || root.dataset.ready) return;
+
+    root.dataset.ready = 'true';
+
+    const video = root.querySelector('video');
+    const button = root.querySelector('.lm-final-button');
+    const stop = root.querySelector('.lm-final-stop');
+
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
+    let userPaused = reduced.matches;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.controls = false;
+    video.loop = true;
+
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.removeAttribute('controls');
+
+    function playVideo() {
+
+      if (userPaused || reduced.matches) return;
+
+      video.muted = true;
+
+      const promise = video.play();
+
+      if (promise !== undefined) {
+        promise.catch(function() {});
+      }
+
+    }
+
+    video.addEventListener('playing', function() {
+      stop.hidden = false;
+      stop.textContent = 'Pause background motion';
+    });
+
+    stop.addEventListener('click', function() {
+
+      if (video.paused) {
+        userPaused = false;
+        playVideo();
+      } else {
+        userPaused = true;
+        video.pause();
+        stop.textContent = 'Resume background motion';
+      }
+
+    });
+
+    if (reduced.matches) {
+
+      video.removeAttribute('autoplay');
+      video.pause();
+
+    } else {
+
+      video.setAttribute('autoplay', '');
+
+      video.addEventListener(
+        'loadeddata',
+        playVideo,
+        { once: true }
+      );
+
+      if ('IntersectionObserver' in window) {
+
+        const observer = new IntersectionObserver(
+          function(entries) {
+
+            entries.forEach(function(entry) {
+
+              if (entry.isIntersecting) {
+                playVideo();
+              } else {
+                video.pause();
+              }
+
+            });
+
+          },
+          { threshold: 0.1 }
+        );
+
+        observer.observe(root);
+
+      } else {
+
+        playVideo();
+
+      }
+
+      root.addEventListener('click', function() {
+
+        if (video.paused && !userPaused) {
+          playVideo();
+        }
+
+      });
+
+    }
+
+    button.addEventListener('click', function(event) {
+
+      const target = document.querySelector(
+        '[id*="featured_product"] product-form,' +
+        '[id*="featured-product"] product-form,' +
+        'product-info product-form,' +
+        'product-form'
+      );
+
+      if (target) {
+
+        event.preventDefault();
+
+        window.scrollTo({
+          top: target.getBoundingClientRect().top
+            + window.scrollY - 110,
+          behavior: reduced.matches ? 'auto' : 'smooth'
+        });
+
+      }
+
+    });
+
+  }
+
+  initFinalVideo();
+
+  document.addEventListener(
+    'shopify:section:load',
+    initFinalVideo
+  );
+
+})();
+</script>
 </main>
 
 </body>
