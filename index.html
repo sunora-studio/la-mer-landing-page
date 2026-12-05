@@ -2416,6 +2416,135 @@ html:has(#lm-science) {
   </div>
 
 </section>
+<style>
+.lm-ocean-film {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  max-height: 850px;
+  overflow: hidden;
+  background: #082D36;
+}
+
+.lm-ocean-film video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.lm-film-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5,28,35,0.05) 0%,
+    rgba(5,28,35,0.15) 40%,
+    rgba(5,28,35,0.75) 100%
+  );
+}
+
+.lm-film-content {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  color: #F5F1E8;
+}
+
+.lm-film-caption {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #D5BE92;
+  margin-bottom: 20px;
+}
+
+.lm-film-content h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 65px);
+  line-height: 1.15;
+  color: #F5F1E8;
+  margin: 0 0 22px;
+}
+
+.lm-film-line {
+  width: 45px;
+  height: 1px;
+  background: #D5BE92;
+  margin: 24px auto;
+}
+
+.lm-film-content p {
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  line-height: 1.8;
+  color: #F5F1E8;
+}
+
+@media screen and (max-width: 749px) {
+  .lm-ocean-film {
+    height: 75vh;
+    max-height: 750px;
+  }
+
+  .lm-film-caption {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .lm-film-content h2 {
+    font-size: 36px;
+  }
+
+  .lm-film-content p {
+    font-size: 13px;
+  }
+}
+
+.lm-ocean-film video::-webkit-media-controls {
+  display: none !important;
+}
+</style>
+
+<section class="lm-ocean-film">
+
+  <video autoplay muted loop playsinline
+    preload="metadata"
+    disablepictureinpicture
+    disableremoteplayback>
+    <source
+      src="https://cdn.shopify.com/videos/c/o/v/93ba476a426b488d92e17159a28a416f.mp4"
+      type="video/mp4">
+  </video>
+
+  <div class="lm-film-overlay"></div>
+
+  <div class="lm-film-content">
+
+    <div class="lm-film-caption">
+      THE ESSENCE OF LA MER
+    </div>
+
+    <h2>
+      The Ocean.<br>
+      The Origin.<br>
+      The Miracle.
+    </h2>
+
+    <div class="lm-film-line"></div>
+
+    <p>
+      Born from the sea.<br>
+      Inspired by the extraordinary.
+    </p>
+
+  </div>
+
+</section> 
 </main>
 
 </body>
