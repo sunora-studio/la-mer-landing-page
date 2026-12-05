@@ -609,7 +609,612 @@ a {
 <!-- END OF SECTION 02 -->
 
 
-<!-- ADD SECTION 03 HERE -->
+<style>
+#lm-science {
+  --lm-gold: #C4AB80;
+  --lm-white: #F5F3ED;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #145C63 0%,
+    #062D3A 45%,
+    #031923 100%
+  );
+  color: var(--lm-white);
+  padding: 90px 24px;
+  text-align: center;
+  scroll-margin-top: 0;
+}
+
+#lm-science * {
+  box-sizing: border-box;
+}
+
+#lm-science .lms-inner {
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+#lm-science .lms-caption {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--lm-gold);
+  margin: 0 0 24px;
+}
+
+#lm-science .lms-heading {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 7vw, 85px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--lm-white);
+  margin: 0 0 20px;
+}
+
+#lm-science .lms-intro {
+  max-width: 570px;
+  margin: 0 auto 30px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #DCEAE5;
+}
+
+#lm-science .lms-divider {
+  width: 45px;
+  height: 1px;
+  background: var(--lm-gold);
+  margin: 28px auto;
+}
+
+#lm-science .lms-visual {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  margin: 10px auto 25px;
+}
+
+#lm-science .lms-halo {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(110, 216, 188, .28),
+    transparent 70%
+  );
+  filter: blur(20px);
+  animation: lmsPulse 5s ease-in-out infinite;
+}
+
+#lm-science .lms-ring {
+  position: absolute;
+  border: 1px solid rgba(196,171,128,.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#lm-science .lms-ring-1 {
+  inset: 6%;
+  border-style: dashed;
+  animation: lmsRotate 40s linear infinite;
+}
+
+#lm-science .lms-ring-2 {
+  inset: 15%;
+  border-style: dotted;
+  animation: lmsRotate 28s linear infinite reverse;
+}
+
+#lm-science .lms-ring-3 {
+  inset: 24%;
+  animation: lmsRotate 20s linear infinite;
+}
+
+#lm-science .lms-ring-3::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #C4AB80;
+  border-radius: 50%;
+  box-shadow: 0 0 18px #C4AB80;
+}
+
+#lm-science .lms-orb {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 30% 20%,
+    #C9EAD6 0%,
+    #7FB9A6 18%,
+    #267D7D 45%,
+    #0A4551 72%,
+    #062D3A 100%
+  );
+  border: 1px solid rgba(210,245,230,.5);
+  box-shadow:
+    0 0 45px rgba(96,201,177,.3),
+    inset 0 0 30px rgba(255,255,255,.15);
+  animation: lmsFloat 6s ease-in-out infinite;
+}
+
+#lm-science .lms-orb-text {
+  position: relative;
+  z-index: 3;
+  color: #FFFFFF;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 4vw, 28px);
+  font-style: italic;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px #062D3A;
+}
+
+#lm-science .lms-particle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  left: var(--x);
+  top: var(--y);
+  border-radius: 50%;
+  background: #E4F5E8;
+  opacity: .55;
+  box-shadow: 0 0 8px #B9F1D8;
+  animation: lmsParticle var(--speed)
+    ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+#lm-science .lms-node {
+  position: absolute;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--lm-gold);
+  border-radius: 50%;
+  background: #0A4651;
+  color: #FFFFFF;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .4s ease;
+  transform: translate(-50%, -50%);
+}
+
+#lm-science .lms-node-1 {
+  top: 15%;
+  left: 50%;
+}
+
+#lm-science .lms-node-2 {
+  top: 68%;
+  left: 20%;
+}
+
+#lm-science .lms-node-3 {
+  top: 68%;
+  left: 80%;
+}
+
+#lm-science .lms-node.active {
+  background: var(--lm-gold);
+  color: #062D3A;
+  box-shadow: 0 0 25px rgba(196,171,128,.5);
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+#lm-science .lms-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 700px;
+  margin: 0 auto 38px;
+}
+
+#lm-science .lms-tab {
+  flex: 1;
+  min-width: 90px;
+  max-width: 200px;
+  border: 1px solid rgba(196,171,128,.6);
+  background: transparent;
+  color: #DCEAE5;
+  padding: 16px 12px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .4s ease;
+}
+
+#lm-science .lms-tab.active,
+#lm-science .lms-tab:hover {
+  background: var(--lm-gold);
+  color: #062D3A;
+}
+
+#lm-science button:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 5px;
+}
+
+#lm-science .lms-panel {
+  max-width: 650px;
+  min-height: 175px;
+  margin: auto;
+}
+
+#lm-science .lms-number {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--lm-gold);
+}
+
+#lm-science .lms-panel-title {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 400;
+  color: var(--lm-white);
+  margin: 12px 0 18px;
+}
+
+#lm-science .lms-panel-text {
+  color: #DCEAE5;
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+#lm-science .lms-panel.reveal {
+  animation: lmsReveal .7s ease both;
+}
+
+#lm-science .lms-bottom {
+  margin-top: 30px;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--lm-gold);
+}
+
+@keyframes lmsRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lmsPulse {
+  0%,100% {
+    transform: scale(.9);
+    opacity: .6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes lmsFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes lmsParticle {
+  from {
+    transform: translateY(0);
+    opacity: .3;
+  }
+  to {
+    transform: translateY(-15px);
+    opacity: .8;
+  }
+}
+
+@keyframes lmsReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html:has(#lm-science) {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 749px) {
+  #lm-science {
+    padding: 65px 18px;
+  }
+
+  #lm-science .lms-caption {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+
+  #lm-science .lms-tabs {
+    gap: 7px;
+  }
+
+  #lm-science .lms-tab {
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 14px 6px;
+  }
+
+  #lm-science .lms-panel-text {
+    font-size: 14px;
+  }
+
+  #lm-science .lms-node {
+    width: 40px;
+    height: 40px;
+  }
+
+  #lm-science .lms-bottom {
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(#lm-science) {
+    scroll-behavior: auto;
+  }
+
+  #lm-science *,
+  #lm-science *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<section id="lm-science">
+  <div class="lms-inner">
+
+    <p class="lms-caption">
+      03 / THE SCIENCE OF RENEWAL
+    </p>
+
+    <h2 class="lms-heading">
+      Miracle Broth™
+    </h2>
+
+    <div class="lms-divider"></div>
+
+    <p class="lms-intro">
+      An extraordinary encounter between
+      the vitality of the ocean and
+      the art of transformation.
+    </p>
+
+    <div class="lms-visual">
+
+      <div class="lms-halo"></div>
+      <div class="lms-ring lms-ring-1"></div>
+      <div class="lms-ring lms-ring-2"></div>
+      <div class="lms-ring lms-ring-3"></div>
+
+      <div class="lms-orb">
+        <div class="lms-particles"
+             aria-hidden="true"></div>
+
+        <span class="lms-orb-text">
+          Miracle<br>Broth™
+        </span>
+      </div>
+
+      <button type="button"
+        class="lms-node lms-node-1 active"
+        data-lms="0"
+        aria-label="Explore Sea Kelp"
+        aria-pressed="true">01</button>
+
+      <button type="button"
+        class="lms-node lms-node-2"
+        data-lms="1"
+        aria-label="Explore Fermentation"
+        aria-pressed="false">02</button>
+
+      <button type="button"
+        class="lms-node lms-node-3"
+        data-lms="2"
+        aria-label="Explore Renewal"
+        aria-pressed="false">03</button>
+
+    </div>
+
+    <div class="lms-tabs">
+
+      <button type="button"
+        class="lms-tab active"
+        data-lms="0"
+        aria-pressed="true">
+        SEA KELP
+      </button>
+
+      <button type="button"
+        class="lms-tab"
+        data-lms="1"
+        aria-pressed="false">
+        FERMENTATION
+      </button>
+
+      <button type="button"
+        class="lms-tab"
+        data-lms="2"
+        aria-pressed="false">
+        RENEWAL
+      </button>
+
+    </div>
+
+    <div class="lms-panel"
+         aria-live="polite">
+
+      <span class="lms-number">
+        01 — SEA KELP
+      </span>
+
+      <h3 class="lms-panel-title">
+        The Power of Nature
+      </h3>
+
+      <p class="lms-panel-text">
+        Inspired by the extraordinary
+        vitality of the ocean, sea kelp
+        lies at the heart of La Mer's
+        iconic Miracle Broth™.
+      </p>
+
+    </div>
+
+    <div class="lms-divider"></div>
+
+    <p class="lms-bottom">
+      NATURE · SCIENCE · TRANSFORMATION
+    </p>
+
+  </div>
+</section>
+
+<script>
+(function () {
+
+  function initLmScience() {
+
+    const root =
+      document.getElementById('lm-science');
+
+    if (!root || root.dataset.ready) return;
+
+    root.dataset.ready = 'true';
+
+    const content = [
+      {
+        number: '01 — SEA KELP',
+        title: 'The Power of Nature',
+        text: "Inspired by the extraordinary vitality of the ocean, sea kelp lies at the heart of La Mer's iconic Miracle Broth™."
+      },
+      {
+        number: '02 — FERMENTATION',
+        title: 'The Art of Transformation',
+        text: "Fermentation is at the heart of the process behind Miracle Broth™, bringing together ocean-inspired ingredients and the art of skincare."
+      },
+      {
+        number: '03 — RENEWAL',
+        title: 'The Beauty of Renewal',
+        text: "Inspired by the rhythms of the ocean, La Mer celebrates skincare as a daily ritual of nourishment, care and renewal."
+      }
+    ];
+
+    const buttons =
+      root.querySelectorAll('[data-lms]');
+
+    const panel =
+      root.querySelector('.lms-panel');
+
+    function activate(index) {
+
+      buttons.forEach(function(button) {
+
+        const active =
+          Number(button.dataset.lms) === index;
+
+        button.classList.toggle(
+          'active', active
+        );
+
+        button.setAttribute(
+          'aria-pressed', String(active)
+        );
+
+      });
+
+      root.querySelector(
+        '.lms-number'
+      ).textContent = content[index].number;
+
+      root.querySelector(
+        '.lms-panel-title'
+      ).textContent = content[index].title;
+
+      root.querySelector(
+        '.lms-panel-text'
+      ).textContent = content[index].text;
+
+      panel.classList.remove('reveal');
+
+      void panel.offsetWidth;
+
+      panel.classList.add('reveal');
+
+    }
+
+    buttons.forEach(function(button) {
+
+      button.addEventListener(
+        'click', function() {
+          activate(Number(button.dataset.lms));
+        }
+      );
+
+    });
+
+    const particles =
+      root.querySelector('.lms-particles');
+
+    for (let i = 0; i < 38; i++) {
+
+      const p = document.createElement('span');
+
+      p.className = 'lms-particle';
+
+      p.style.setProperty(
+        '--x', Math.random() * 100 + '%'
+      );
+
+      p.style.setProperty(
+        '--y', Math.random() * 100 + '%'
+      );
+
+      p.style.setProperty(
+        '--size', 1 + Math.random() * 4 + 'px'
+      );
+
+      p.style.setProperty(
+        '--speed', 3 + Math.random() * 5 + 's'
+      );
+
+      p.style.setProperty(
+        '--delay', -Math.random() * 5 + 's'
+      );
+
+      particles.appendChild(p);
+
+    }
+
+  }
+
+  initLmScience();
+
+  document.addEventListener(
+    'shopify:section:load',
+    initLmScience
+  );
+
+})();
+</script>
 
 
 </main>
