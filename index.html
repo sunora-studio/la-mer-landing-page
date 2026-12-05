@@ -2544,7 +2544,570 @@ html:has(#lm-science) {
 
   </div>
 
-</section> 
+</section> <style>
+.lm-reviews {
+  background: #F3F0E8;
+  color: #164B3D;
+  padding: 50px 24px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.lm-reviews-inner {
+  max-width: 850px;
+  margin: auto;
+}
+
+.lm-review-caption {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #92764F;
+  margin-bottom: 12px;
+}
+
+.lm-reviews h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  color: #164B3D;
+  margin: 0;
+}
+
+.lm-review-line {
+  width: 40px;
+  height: 1px;
+  background: #A68A64;
+  margin: 18px auto;
+}
+
+.lm-review-rating {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  line-height: 1.2;
+  color: #164B3D;
+}
+
+.lm-review-stars {
+  color: #92764F;
+  font-size: 17px;
+  letter-spacing: 4px;
+  margin: 7px 0;
+}
+
+.lm-review-count {
+  font-size: 11px;
+  color: #52675E;
+  letter-spacing: .5px;
+}
+
+.lm-review-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-top: 18px;
+}
+
+.lm-review-track::-webkit-scrollbar {
+  display: none;
+}
+
+.lm-review-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+.lm-review-quote {
+  display: none;
+}
+
+.lm-review-text {
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-style: italic;
+  line-height: 1.5;
+  color: #164B3D;
+  max-width: 620px;
+  margin: 8px auto 15px;
+}
+
+.lm-review-name {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #164B3D;
+  font-weight: 600;
+}
+
+.lm-review-verified {
+  color: #52675E;
+  font-size: 10px;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+
+.lm-review-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.lm-review-arrow,
+.lm-review-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid #A68A64;
+  color: #164B3D;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.lm-review-arrow {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.lm-review-arrow:hover,
+.lm-review-pause:hover {
+  background: #164B3D;
+  color: #F3F0E8;
+  border-color: #164B3D;
+}
+
+.lm-review-dot {
+  width: 22px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.lm-review-dot::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #BEB9AB;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.lm-review-dot.active::after {
+  background: #164B3D;
+  width: 8px;
+  height: 8px;
+}
+
+.lm-review-pause {
+  margin-left: 5px;
+}
+
+.lm-review-pause svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.lm-review-source {
+  margin-top: 15px;
+  font-size: 10px;
+  color: #52675E;
+  line-height: 1.6;
+}
+
+.lm-review-source a {
+  color: #164B3D;
+  text-underline-offset: 3px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.lm-reviews button:focus-visible,
+.lm-reviews a:focus-visible {
+  outline: 2px solid #164B3D;
+  outline-offset: 3px;
+}
+
+@media(max-width:749px) {
+
+  .lm-reviews {
+    padding: 30px 18px;
+  }
+
+  .lm-review-caption {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    margin-bottom: 10px;
+  }
+
+  .lm-reviews h2 {
+    font-size: 29px;
+  }
+
+  .lm-review-line {
+    margin: 14px auto;
+  }
+
+  .lm-review-rating {
+    font-size: 27px;
+  }
+
+  .lm-review-stars {
+    font-size: 15px;
+    margin: 6px 0;
+  }
+
+  .lm-review-track {
+    margin-top: 12px;
+  }
+
+  .lm-review-slide {
+    padding: 6px 8px;
+  }
+
+  .lm-review-text {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 6px auto 12px;
+  }
+
+  .lm-review-nav {
+    margin-top: 10px;
+  }
+
+  .lm-review-source {
+    margin-top: 12px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .lm-reviews * {
+    transition: none !important;
+  }
+}
+</style>
+
+<section class="lm-reviews" id="lm-reviews">
+
+  <div class="lm-reviews-inner">
+
+    <div class="lm-review-caption">
+      THE LA MER EXPERIENCE
+    </div>
+
+    <h2>Beauty, Through Your Eyes.</h2>
+
+    <div class="lm-review-line"></div>
+
+    <div class="lm-review-rating">
+      4.7 / 5
+    </div>
+
+    <div class="lm-review-stars" aria-hidden="true">
+      ★★★★★
+    </div>
+
+    <div class="lm-review-count">
+      Based on 7,086 reviews on La Mer
+    </div>
+
+    <div class="lm-review-track">
+
+      <article class="lm-review-slide">
+
+        <div class="lm-review-stars" aria-label="5 out of 5 stars">
+          ★★★★★
+        </div>
+
+        <p class="lm-review-text">
+          A luxurious daily ritual, with a rich
+          texture and lasting hydration that
+          leaves the skin feeling soft and smooth.
+        </p>
+
+        <div class="lm-review-name">
+          JENNIFERWR · USA
+        </div>
+
+        <div class="lm-review-verified">
+          ✓ Verified reviewer
+        </div>
+
+      </article>
+
+      <article class="lm-review-slide">
+
+        <div class="lm-review-stars" aria-label="5 out of 5 stars">
+          ★★★★★
+        </div>
+
+        <p class="lm-review-text">
+          A nourishing moisturizer that feels
+          worth the investment, despite
+          its premium price.
+        </p>
+
+        <div class="lm-review-name">
+          RANIAM · AUSTRALIA
+        </div>
+
+        <div class="lm-review-verified">
+          ✓ Verified reviewer
+        </div>
+
+      </article>
+
+      <article class="lm-review-slide">
+
+        <div class="lm-review-stars" aria-label="5 out of 5 stars">
+          ★★★★★
+        </div>
+
+        <p class="lm-review-text">
+          A soft, hydrating cream that feels
+          comfortable on dry skin without
+          leaving a greasy finish.
+        </p>
+
+        <div class="lm-review-name">
+          STARGIRL · USA
+        </div>
+
+        <div class="lm-review-verified">
+          ✓ Verified reviewer
+          <br>
+          Product received free for review
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="lm-review-nav">
+
+      <button type="button"
+              class="lm-review-arrow lm-prev"
+              aria-label="Previous review">
+        ‹
+      </button>
+
+      <button type="button"
+              class="lm-review-dot active"
+              aria-label="Review 1"></button>
+
+      <button type="button"
+              class="lm-review-dot"
+              aria-label="Review 2"></button>
+
+      <button type="button"
+              class="lm-review-dot"
+              aria-label="Review 3"></button>
+
+      <button type="button"
+              class="lm-review-arrow lm-next"
+              aria-label="Next review">
+        ›
+      </button>
+
+      <button type="button"
+              class="lm-review-pause"
+              aria-label="Pause slideshow">
+      </button>
+
+    </div>
+
+    <div class="lm-review-source">
+
+      Selected review summaries from La Mer.
+      <br>
+      Individual experiences may vary.
+      <br>
+      Rating snapshot: December 2026.
+      <br>
+
+      <a href="https://www.cremedelamer.com/product/5834/12343/face/moisturizers/creme-de-la-mer"
+         target="_blank"
+         rel="noopener noreferrer">
+        Read original reviews
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+(function() {
+
+  const root = document.getElementById('lm-reviews');
+
+  if (!root || root.dataset.ready) return;
+
+  root.dataset.ready = 'true';
+
+  const track = root.querySelector('.lm-review-track');
+  const slides = root.querySelectorAll('.lm-review-slide');
+  const dots = root.querySelectorAll('.lm-review-dot');
+  const pause = root.querySelector('.lm-review-pause');
+
+  const reduced = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  let index = 0;
+  let timer;
+  let paused = reduced;
+
+  function updatePause() {
+
+    pause.innerHTML = paused
+      ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2L14 8L4 14Z"/></svg>'
+      : '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3" height="12" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/></svg>';
+
+    pause.setAttribute(
+      'aria-label',
+      paused ? 'Play slideshow' : 'Pause slideshow'
+    );
+
+  }
+
+  function updateDots() {
+
+    dots.forEach((dot, i) => {
+
+      dot.classList.toggle('active', i === index);
+
+      dot.setAttribute(
+        'aria-pressed',
+        i === index ? 'true' : 'false'
+      );
+
+    });
+
+  }
+
+  function show(i) {
+
+    index = (i + slides.length) % slides.length;
+
+    track.scrollTo({
+      left: index * track.clientWidth,
+      behavior: reduced ? 'auto' : 'smooth'
+    });
+
+    updateDots();
+
+  }
+
+  function start() {
+
+    clearInterval(timer);
+
+    if (!paused) {
+
+      timer = setInterval(() => {
+
+        if (!root.isConnected) {
+          clearInterval(timer);
+          return;
+        }
+
+        show(index + 1);
+
+      }, 6500);
+
+    }
+
+    updatePause();
+
+  }
+
+  function stop() {
+
+    paused = true;
+
+    clearInterval(timer);
+
+    updatePause();
+
+  }
+
+  root.querySelector('.lm-prev')
+    .addEventListener('click', () => {
+
+      stop();
+      show(index - 1);
+
+    });
+
+  root.querySelector('.lm-next')
+    .addEventListener('click', () => {
+
+      stop();
+      show(index + 1);
+
+    });
+
+  dots.forEach((dot, i) => {
+
+    dot.addEventListener('click', () => {
+
+      stop();
+      show(i);
+
+    });
+
+  });
+
+  track.addEventListener('touchstart', stop, {
+    passive: true
+  });
+
+  track.addEventListener('scroll', () => {
+
+    if (!track.clientWidth) return;
+
+    index = Math.max(
+      0,
+      Math.min(
+        slides.length - 1,
+        Math.round(track.scrollLeft / track.clientWidth)
+      )
+    );
+
+    updateDots();
+
+  }, { passive: true });
+
+  pause.addEventListener('click', () => {
+
+    paused = !paused;
+
+    start();
+
+  });
+
+  updateDots();
+  start();
+
+})();
+</script>
 </main>
 
 </body>
