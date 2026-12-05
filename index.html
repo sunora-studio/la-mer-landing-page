@@ -3108,6 +3108,1106 @@ html:has(#lm-science) {
 
 })();
 </script>
+  <style>
+.lm-holiday {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(
+    135deg,
+    #042e26 0%,
+    #074638 48%,
+    #071d35 100%
+  );
+  color: #f8f1e5;
+  padding: 65px 24px;
+}
+
+.lm-holiday * {
+  box-sizing: border-box;
+}
+
+.lm-holiday-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HEADER */
+
+.lm-holiday-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 35px;
+}
+
+.lm-holiday-eyebrow {
+  color: #dcc49a;
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.lm-holiday h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(34px, 5.5vw, 64px);
+  line-height: 1.12;
+  color: #f8f1e5;
+  margin: 0 0 15px;
+}
+
+.lm-holiday-subtitle {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  color: #dcc49a;
+  margin: 0;
+}
+
+.lm-holiday-line {
+  width: 48px;
+  height: 1px;
+  background: #dcc49a;
+  margin: 22px auto;
+}
+
+.lm-holiday-intro {
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #e5e4dc;
+}
+
+/* GIFT ANNOUNCEMENT */
+
+.lm-gift-banner {
+  max-width: 650px;
+  margin: 25px auto 35px;
+  padding: 17px 20px;
+  text-align: center;
+  border: 1px solid rgba(220,196,154,.55);
+  background: rgba(220,196,154,.06);
+}
+
+.lm-gift-banner-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #dcc49a;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.lm-gift-banner svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+.lm-gift-banner p {
+  color: #f8f1e5;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0 0;
+}
+
+/* MEDIA GALLERY */
+
+.lm-holiday-grid {
+  display: grid;
+  grid-template-columns: 1fr .85fr 1fr;
+  gap: 20px;
+  align-items: center;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.lm-holiday-media {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(220,196,154,.25);
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+.lm-holiday-media img,
+.lm-holiday-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lm-holiday-media img {
+  object-fit: cover;
+  transition: transform .8s ease;
+}
+
+.lm-holiday-media:hover img {
+  transform: scale(1.04);
+}
+
+.lm-holiday-image-one,
+.lm-holiday-image-two {
+  aspect-ratio: 4 / 5;
+}
+
+.lm-holiday-video {
+  aspect-ratio: 9 / 16;
+  background: #042e26;
+}
+
+.lm-holiday-video video {
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.lm-holiday-video-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 25px 8px 12px;
+  background: linear-gradient(
+    transparent,
+    rgba(0,0,0,.5)
+  );
+  text-align: center;
+  color: #fff4de;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* OFFERS */
+
+.lm-holiday-offers {
+  margin: 48px auto 0;
+  text-align: center;
+}
+
+.lm-holiday-offers h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.2;
+  font-weight: 400;
+  color: #f8f1e5;
+  margin: 12px 0 28px;
+}
+
+.lm-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.lm-offer {
+  position: relative;
+  text-align: left;
+  padding: 22px 20px;
+  border: 1px solid rgba(220,196,154,.35);
+  background: rgba(255,255,255,.035);
+  transition: background .3s ease,
+              transform .3s ease;
+}
+
+.lm-offer:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.07);
+}
+
+.lm-offer-featured {
+  border-color: #dcc49a;
+  background: linear-gradient(
+    135deg,
+    rgba(220,196,154,.12),
+    rgba(255,255,255,.035)
+  );
+}
+
+.lm-offer-badge {
+  color: #dcc49a;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-align: center;
+  text-transform: uppercase;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(220,196,154,.3);
+}
+
+.lm-offer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 13px;
+  margin-bottom: 13px;
+  border-bottom: 1px solid rgba(220,196,154,.22);
+}
+
+.lm-offer-size {
+  font-family: Georgia, serif;
+  font-size: 31px;
+  line-height: 1;
+  color: #dcc49a;
+}
+
+.lm-offer-price {
+  color: #f8f1e5;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lm-offer h4 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.3;
+  color: #f8f1e5;
+  margin: 0 0 12px;
+}
+
+.lm-offer-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+  color: #e5e4dc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lm-offer-benefit svg {
+  width: 20px;
+  height: 20px;
+  color: #dcc49a;
+  flex-shrink: 0;
+}
+
+/* CALL TO ACTION */
+
+.lm-holiday-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 0;
+  margin-top: 30px;
+  padding: 18px 40px;
+  background: linear-gradient(
+    110deg,
+    #b69a68,
+    #f1dfba,
+    #c2a779
+  );
+  color: #07372b !important;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: box-shadow .3s ease;
+}
+
+.lm-holiday-cta:hover {
+  box-shadow: 0 0 25px rgba(220,196,154,.35);
+}
+
+.lm-holiday-cta:focus-visible {
+  outline: 2px solid #f8f1e5;
+  outline-offset: 4px;
+}
+
+.lm-holiday-cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lm-holiday-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.5),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: lmGiftShine 7s infinite;
+  pointer-events: none;
+}
+
+@keyframes lmGiftShine {
+  0%, 60% { left: -100%; }
+  85%, 100% { left: 150%; }
+}
+
+.lm-holiday-note {
+  max-width: 580px;
+  color: #d2c6ae;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 15px auto 0;
+}
+
+.lm-holiday-status {
+  color: #f8f1e5;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* SUBTLE STARS */
+
+.lm-holiday-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lm-holiday-stars span {
+  position: absolute;
+  color: #dcc49a;
+  font-size: 13px;
+  animation: lmGiftTwinkle 5s ease-in-out infinite;
+}
+
+.lm-holiday-stars span:nth-child(1) {
+  top: 6%; left: 7%;
+}
+
+.lm-holiday-stars span:nth-child(2) {
+  top: 12%; right: 9%;
+  animation-delay: 1s;
+}
+
+.lm-holiday-stars span:nth-child(3) {
+  top: 38%; left: 3%;
+  animation-delay: 2s;
+}
+
+.lm-holiday-stars span:nth-child(4) {
+  top: 55%; right: 4%;
+  animation-delay: 3s;
+}
+
+.lm-holiday-stars span:nth-child(5) {
+  bottom: 9%; left: 8%;
+  animation-delay: 1.5s;
+}
+
+.lm-holiday-stars span:nth-child(6) {
+  bottom: 5%; right: 12%;
+  animation-delay: 2.5s;
+}
+
+@keyframes lmGiftTwinkle {
+  0%,100% {
+    opacity: .15;
+    transform: scale(.8);
+  }
+  50% {
+    opacity: .8;
+    transform: scale(1.2);
+  }
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 749px) {
+
+  .lm-holiday {
+    padding: 38px 16px;
+  }
+
+  .lm-holiday-header {
+    margin-bottom: 22px;
+  }
+
+  .lm-holiday-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .lm-holiday h2 {
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .lm-holiday-subtitle {
+    font-size: 17px;
+  }
+
+  .lm-holiday-line {
+    margin: 17px auto;
+  }
+
+  .lm-holiday-intro {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .lm-gift-banner {
+    padding: 13px 10px;
+    margin: 20px auto 24px;
+  }
+
+  .lm-gift-banner-title {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .lm-gift-banner p {
+    font-size: 12px;
+  }
+
+  .lm-holiday-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .lm-holiday-video {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 62%;
+    max-width: 210px;
+    margin: 0 auto 4px;
+  }
+
+  .lm-holiday-image-one,
+  .lm-holiday-image-two {
+    aspect-ratio: 4 / 5;
+  }
+
+  .lm-holiday-offers {
+    margin-top: 32px;
+  }
+
+  .lm-holiday-offers h3 {
+    font-size: 28px;
+    margin: 10px 0 20px;
+  }
+
+  .lm-offer-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .lm-offer {
+    padding: 16px;
+  }
+
+  .lm-offer-size {
+    font-size: 28px;
+  }
+
+  .lm-offer-top {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+
+  .lm-offer h4 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+
+  .lm-offer-benefit {
+    font-size: 13px;
+    margin-top: 5px;
+  }
+
+  .lm-offer-badge {
+    font-size: 9px;
+    padding-bottom: 9px;
+    margin-bottom: 10px;
+  }
+
+  .lm-holiday-cta {
+    width: 100%;
+    margin-top: 22px;
+    padding: 17px 12px;
+  }
+
+  .lm-holiday-note {
+    font-size: 11px;
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-holiday *,
+  .lm-holiday *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<section class="lm-holiday"
+  aria-label="La Mer Holiday Exclusive">
+
+  <div class="lm-holiday-stars" aria-hidden="true">
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+  </div>
+
+  <div class="lm-holiday-inner">
+
+    <div class="lm-holiday-header">
+
+      <div class="lm-holiday-eyebrow">
+        LA MER · HOLIDAY EXCLUSIVE
+      </div>
+
+      <h2>A Little Magic,<br>Just for You</h2>
+
+      <p class="lm-holiday-subtitle">
+        The art of giving. The joy of receiving.
+      </p>
+
+      <div class="lm-holiday-line"></div>
+
+      <p class="lm-holiday-intro">
+        Some gifts become treasured memories.
+        Celebrate the season with the timeless
+        luxury of La Mer and a little extra
+        magic in every ritual.
+      </p>
+
+    </div>
+
+    <div class="lm-gift-banner">
+
+      <div class="lm-gift-banner-title">
+
+        <svg viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.3"
+          aria-hidden="true">
+          <rect x="3" y="8" width="18" height="4"/>
+          <path d="M5 12v9h14v-9M12 8v13"/>
+          <path d="M12 8C4 8 5 1 9 3c2 1 3 5 3 5Z"/>
+          <path d="M12 8c8 0 7-7 3-5-2 1-3 5-3 5Z"/>
+        </svg>
+
+        Complimentary Holiday Gift
+
+      </div>
+
+      <p>
+        Receive a special holiday keepsake
+        with qualifying 60 ml and 100 ml purchases.
+      </p>
+
+    </div>
+
+    <div class="lm-holiday-grid">
+
+      <div class="lm-holiday-media lm-holiday-image-one">
+
+        <img
+          src="https://cdn.shopify.com/s/files/1/0836/2242/8742/files/E0180D74-7CBD-496F-AB11-D59E65DAFC8E.png?v=1796282275"
+          alt="La Mer signature holiday gift bag"
+          loading="lazy">
+
+      </div>
+
+      <div class="lm-holiday-media lm-holiday-video">
+
+        <video
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="metadata"
+          disablepictureinpicture
+          disableremoteplayback
+          aria-label="La Mer holiday keepsake">
+
+          <source
+            src="https://cdn.shopify.com/videos/c/o/v/aae7099e53d842b0922a5b8a91cdd866.mp4"
+            type="video/mp4">
+
+        </video>
+
+        <div class="lm-holiday-video-label">
+          A Little Holiday Magic
+        </div>
+
+      </div>
+
+      <div class="lm-holiday-media lm-holiday-image-two">
+
+        <img
+          src="https://cdn.shopify.com/s/files/1/0836/2242/8742/files/IMG_9057.jpg?v=1796282273"
+          alt="La Mer festive luxury gift boxes"
+          loading="lazy">
+
+      </div>
+
+    </div>
+
+    <div class="lm-holiday-offers">
+
+      <div class="lm-holiday-eyebrow">
+        EXCEPTIONAL GIFTS · EXCLUSIVE PRIVILEGES
+      </div>
+
+      <h3>Choose Your Moment of Luxury</h3>
+
+      <div class="lm-offer-grid">
+
+        <!-- 30 ML -->
+
+        <div class="lm-offer">
+
+          <div class="lm-offer-top">
+            <span class="lm-offer-size">30 ml</span>
+            <span class="lm-offer-price">75,000 AMD</span>
+          </div>
+
+          <h4>The Art of Giving</h4>
+
+          <div class="lm-offer-benefit">
+
+            <svg viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4"/>
+              <path d="M5 12v9h14v-9M12 8v13"/>
+              <path d="M12 8C4 8 5 1 9 3c2 1 3 5 3 5Z"/>
+              <path d="M12 8c8 0 7-7 3-5-2 1-3 5-3 5Z"/>
+            </svg>
+
+            <span>
+              Signature luxury gift packaging
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- 60 ML -->
+
+        <div class="lm-offer lm-offer-featured">
+
+          <div class="lm-offer-badge">
+            ✦ Complimentary Gift ✦
+          </div>
+
+          <div class="lm-offer-top">
+            <span class="lm-offer-size">60 ml</span>
+            <span class="lm-offer-price">145,000 AMD</span>
+          </div>
+
+          <h4>A Touch of Magic</h4>
+
+          <div class="lm-offer-benefit">
+
+            <svg viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4"/>
+              <path d="M5 12v9h14v-9M12 8v13"/>
+              <path d="M12 8C4 8 5 1 9 3c2 1 3 5 3 5Z"/>
+              <path d="M12 8c8 0 7-7 3-5-2 1-3 5-3 5Z"/>
+            </svg>
+
+            <span>
+              Complimentary holiday keepsake
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- 100 ML -->
+
+        <div class="lm-offer">
+
+          <div class="lm-offer-top">
+            <span class="lm-offer-size">100 ml</span>
+            <span class="lm-offer-price">220,000 AMD</span>
+          </div>
+
+          <h4>The Ultimate Indulgence</h4>
+
+          <div class="lm-offer-benefit">
+
+            <svg viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4"/>
+              <path d="M5 12v9h14v-9M12 8v13"/>
+              <path d="M12 8C4 8 5 1 9 3c2 1 3 5 3 5Z"/>
+              <path d="M12 8c8 0 7-7 3-5-2 1-3 5-3 5Z"/>
+            </svg>
+
+            <span>
+              Complimentary holiday keepsake
+            </span>
+
+          </div>
+
+          <div class="lm-offer-benefit">
+
+            <svg viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              aria-hidden="true">
+              <path d="M2 5h13v12H2z"/>
+              <path d="M15 9h4l3 4v4h-7"/>
+              <circle cx="6" cy="19" r="2"/>
+              <circle cx="18" cy="19" r="2"/>
+            </svg>
+
+            <span>
+              Complimentary delivery
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="lm-holiday-cta">
+
+        Unlock Your Gift
+
+        <svg viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true">
+          <path d="M4 12h15M13 6l6 6-6 6"/>
+        </svg>
+
+      </button>
+
+      <p class="lm-holiday-note">
+        Complimentary holiday keepsake with
+        qualifying 60 ml and 100 ml purchases.
+      </p>
+
+      <div class="lm-holiday-status"
+        role="status"
+        hidden></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+(function () {
+
+  function initHoliday() {
+
+    document.querySelectorAll('.lm-holiday')
+      .forEach(function(section) {
+
+        if (section.dataset.lmReady === 'true') return;
+
+        section.dataset.lmReady = 'true';
+
+        var reducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        );
+
+        var video = section.querySelector('video');
+
+        if (video) {
+
+          video.muted = true;
+          video.defaultMuted = true;
+          video.playsInline = true;
+          video.controls = false;
+
+          if (!reducedMotion.matches) {
+
+            video.autoplay = true;
+
+            if ('IntersectionObserver' in window) {
+
+              var observer = new IntersectionObserver(
+                function(entries) {
+
+                  entries.forEach(function(entry) {
+
+                    if (!video.isConnected) {
+                      observer.disconnect();
+                      return;
+                    }
+
+                    if (entry.isIntersecting &&
+                        !reducedMotion.matches) {
+
+                      video.play().catch(function(){});
+
+                    } else {
+
+                      video.pause();
+
+                    }
+
+                  });
+
+                },
+                { threshold: 0.2 }
+              );
+
+              observer.observe(video);
+
+            } else {
+
+              video.play().catch(function(){});
+
+            }
+
+          } else {
+
+            video.autoplay = false;
+            video.pause();
+
+          }
+
+        }
+
+        var button = section.querySelector(
+          '.lm-holiday-cta'
+        );
+
+        if (button) {
+
+          button.addEventListener('click', function() {
+
+            var target = document.querySelector(
+              '[id*="featured_product"],' +
+              '[id*="featured-product"],' +
+              '.featured-product'
+            );
+
+            if (!target) {
+
+              var productForm = document.querySelector(
+                'product-form'
+              );
+
+              if (productForm) {
+
+                target = productForm.closest(
+                  '.shopify-section'
+                ) || productForm;
+
+              }
+
+            }
+
+            if (target) {
+
+              var header = document.querySelector(
+                '.section-header'
+              );
+
+              var offset = header
+                ? header.getBoundingClientRect().height + 20
+                : 100;
+
+              var position =
+                target.getBoundingClientRect().top +
+                window.scrollY - offset;
+
+              window.scrollTo({
+                top: Math.max(0, position),
+                behavior: reducedMotion.matches
+                  ? 'auto'
+                  : 'smooth'
+              });
+
+            } else {
+
+              var status = section.querySelector(
+                '.lm-holiday-status'
+              );
+
+              if (status) {
+                status.hidden = false;
+                status.textContent =
+                  'Please select your preferred size in the product section above.';
+              }
+
+            }
+
+          });
+
+        }
+
+      });
+
+  }
+
+  initHoliday();
+
+  document.addEventListener(
+    'shopify:section:load',
+    initHoliday
+  );
+
+})();
+</script> 
+<style>
+@media screen and (max-width: 749px) {
+  #ShopifyChat,
+  shopify-chat {
+    transform: scale(0.75) !important;
+    transform-origin: bottom right !important;
+    right: 8px !important;
+    bottom: 15px !important;
+  }
+}
+</style>
+<style>
+.lm-gift-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 18px;
+  border: 1px solid #dcc49a;
+  background: linear-gradient(
+    135deg,
+    rgba(220,196,154,.12),
+    rgba(255,255,255,.025)
+  );
+  box-shadow: 0 0 25px rgba(220,196,154,.09);
+}
+
+.lm-gift-banner-title {
+  flex-direction: column;
+  font-family: Georgia, serif;
+  font-size: clamp(21px, 4vw, 29px);
+  font-weight: 400;
+  letter-spacing: .5px;
+  text-transform: none;
+  gap: 12px;
+}
+
+.lm-gift-banner-title svg {
+  width: 35px;
+  height: 35px;
+}
+
+.lm-gift-banner p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 12px auto;
+  max-width: 420px;
+}
+
+.lm-gift-banner::after {
+  content: "✦ A LITTLE EXTRA MAGIC ✦";
+  display: block;
+  color: #dcc49a;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 17px;
+}
+</style>
+<style>
+.lm-holiday .lm-offer {
+  padding: 24px 20px;
+}
+
+.lm-holiday .lm-offer-featured {
+  border: 1px solid #dcc49a;
+  background: linear-gradient(
+    135deg,
+    rgba(220,196,154,.15),
+    rgba(255,255,255,.025)
+  );
+  box-shadow: 0 8px 25px rgba(0,0,0,.12);
+}
+
+.lm-holiday .lm-offer-badge {
+  font-size: 0;
+}
+
+.lm-holiday .lm-offer-badge::after {
+  content: "✦ OUR RECOMMENDATION ✦";
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #dcc49a;
+}
+
+.lm-holiday .lm-offer:last-child::before {
+  content: "✦ BEST VALUE PER ML ✦";
+  display: block;
+  color: #dcc49a;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(220,196,154,.3);
+}
+
+.lm-holiday .lm-offer:last-child::after {
+  content: "12% less per ml compared to 30 ml";
+  display: block;
+  color: #dcc49a;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(220,196,154,.25);
+}
+
+@media screen and (max-width: 749px) {
+  .lm-holiday .lm-offer {
+    padding: 18px 16px;
+  }
+
+  .lm-holiday .lm-offer-size {
+    font-size: 30px;
+  }
+
+  .lm-holiday .lm-offer-price {
+    font-size: 15px;
+  }
+}
+</style>
 </main>
 
 </body>
