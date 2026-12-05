@@ -4208,6 +4208,234 @@ html:has(#lm-science) {
   }
 }
 </style>
+  <style>
+.lm-faq {
+  background: radial-gradient(
+    ellipse at top,
+    #244E50 0%,
+    #102F33 55%,
+    #092326 100%
+  );
+  color: #F5EFE4;
+  padding: 90px 24px;
+}
+
+.lm-faq-inner {
+  max-width: 850px;
+  margin: auto;
+}
+
+.lm-faq-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.lm-faq-caption {
+  color: #D0B58A;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+}
+
+.lm-faq h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 60px);
+  color: #F5EFE4;
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+
+.lm-faq-subtitle {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  color: #C7D5D2;
+}
+
+.lm-faq-line {
+  width: 45px;
+  height: 1px;
+  background: #D0B58A;
+  margin: 28px auto;
+}
+
+.lm-faq details {
+  border-top: 1px solid rgba(208,181,138,.3);
+}
+
+.lm-faq details:last-of-type {
+  border-bottom: 1px solid rgba(208,181,138,.3);
+}
+
+.lm-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  list-style: none;
+  padding: 24px 0;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #F5EFE4;
+  transition: color .3s ease;
+}
+
+.lm-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.lm-faq summary:hover {
+  color: #D0B58A;
+}
+
+.lm-faq summary::after {
+  content: '+';
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 300;
+  color: #D0B58A;
+  flex-shrink: 0;
+}
+
+.lm-faq details[open] summary::after {
+  content: '−';
+}
+
+.lm-faq details[open] summary {
+  color: #D0B58A;
+}
+
+.lm-faq-answer {
+  color: #C7D5D2;
+  font-size: 15px;
+  line-height: 1.9;
+  padding: 0 35px 25px 0;
+}
+
+.lm-faq-signature {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: 8px;
+  color: #D0B58A;
+  margin-top: 55px;
+}
+
+@media screen and (max-width: 749px) {
+  .lm-faq {
+    padding: 55px 22px;
+  }
+
+  .lm-faq-header {
+    margin-bottom: 30px;
+  }
+
+  .lm-faq-caption {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .lm-faq summary {
+    font-size: 17px;
+    padding: 20px 0;
+  }
+
+  .lm-faq-answer {
+    font-size: 14px;
+    padding-right: 10px;
+  }
+
+  .lm-faq-signature {
+    margin-top: 35px;
+    font-size: 20px;
+  }
+}
+</style>
+
+<section class="lm-faq" id="lm-faq">
+
+  <div class="lm-faq-inner">
+
+    <div class="lm-faq-header">
+
+      <div class="lm-faq-caption">
+        YOUR QUESTIONS
+      </div>
+
+      <h2>The Art of Knowing</h2>
+
+      <div class="lm-faq-line"></div>
+
+      <div class="lm-faq-subtitle">
+        Every detail matters.
+      </div>
+
+    </div>
+
+    <details>
+      <summary>
+        What makes Crème de la Mer unique?
+      </summary>
+      <div class="lm-faq-answer">
+        Inspired by the extraordinary power of the sea,
+        Crème de la Mer combines a rich, luxurious texture
+        with its signature Miracle Broth™ to create
+        a distinctive moisturizing experience.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        How do I apply Crème de la Mer?
+      </summary>
+      <div class="lm-faq-answer">
+        Warm a small amount between your fingertips
+        until translucent. Gently press onto the face
+        and neck.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        Which skin types is it suitable for?
+      </summary>
+      <div class="lm-faq-answer">
+        Its rich, comforting texture is particularly
+        suited to dry skin and those seeking
+        intensive moisturization.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        Can I use it morning and night?
+      </summary>
+      <div class="lm-faq-answer">
+        Yes. Make Crème de la Mer part of your
+        morning and evening skincare ritual.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        Which sizes are available?
+      </summary>
+      <div class="lm-faq-answer">
+        Discover your preferred size:
+        30 ml, 60 ml or 100 ml.
+      </div>
+    </details>
+
+    <div class="lm-faq-signature">
+      LA MER
+    </div>
+
+  </div>
+
+</section>
 </main>
 
 </body>
